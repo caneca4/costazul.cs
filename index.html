@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costazul</title>
+<style>
+*{box-sizing:border-box;font-family:"Times New Roman",Times,serif}
+html,body{margin:0}
+body{background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px}
+img{width:48px;height:auto;border:1px solid #d9d9d9;display:block;flex:none}
+.marca{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.marca img{width:48px}
+.marca h1{margin:0;font-size:22px;font-weight:normal;line-height:1.2}
+.lang{position:absolute;top:16px;right:16px;text-align:left}
+.lang button{font-size:18px;background:#fff;border:1px solid #888;padding:8px 14px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.lang button:hover{background:#f3f7fd}
+.lang ul{list-style:none;margin:4px 0 0;padding:0;position:absolute;right:0;min-width:100%;background:#fff;border:1px solid #888}
+.lang ul[hidden]{display:none}
+.lang li button{width:100%;border:0;border-bottom:1px solid #d9d9d9}
+.lang li:last-child button{border-bottom:0}
+.lang li button[aria-checked="true"]{font-weight:bold}
+button:focus-visible{outline:3px solid #0b79fb;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="lang">
+ <button id="btn" aria-haspopup="true" aria-expanded="false"><span id="atual">Português</span> <span aria-hidden="true">▾</span></button>
+ <ul id="menu" role="menu" hidden>
+  <li role="none"><button role="menuitemradio" aria-checked="true" data-l="pt">Português</button></li>
+  <li role="none"><button role="menuitemradio" aria-checked="false" data-l="fr">Français</button></li>
+  <li role="none"><button role="menuitemradio" aria-checked="false" data-l="tu">Tupi</button></li>
+ </ul>
+</div>
+<div class="marca"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAADICAIAAADdvUsCAAAB1UlEQVR42u3XsQ2AMAxFwThKxTosQ5E9WJIh2IIiEmYMF9yN8KUny7GdqwF1uglAhCBCQIQgQkCEIEJAhCBCQIQgQkCEIEJAhCBCQIQgQkCEIEJAhCBCQIQgQkCEIEJAhCBCQIQgQkCEIEJAhCBCQIQgQkCEIEJAhCBCQIQgQkCEIEJAhCBCQIQgQkCEIEJAhCBCQIQgQkCEIEJAhCBCQIQgQkCEIEJAhCBCQIRQbjzLCFAa4dzDClAoMtMK4CcEEQIiBBECIgQRAiIEEQIiBBECIgQRAiIEEQIiBBECIgQRAiIEEQIiBBECIgQRAiIEEQIiBBECIgQRAiIEEQIiBBECIgQRAiIEEQIiBBECIgQRAiIEEQIiBBECIgQRAiIEEQIiBBECIgQRAiIEEQIiBBECIgQRAiIEEYIITQAiBBECdUbehxWgULyXEaD0ErYeVgA/IYgQECGIEBAhiBAQIYgQECGIEBAhiBAQIYgQECGIEBAhiBAQIYgQECGIEBAhiBAQIYgQECGIEBAhiBAQIYgQECGIEBAhiBAQIYgQECGIEBAhiBAQIYgQECGIEBAhiBAQIYgQECGIEBAhiBAQIYgQECGIEBAhiBAQIYgQRGgCECH82gfYjgyV+7l3mQAAAABJRU5ErkJggg==" alt="Bandeira de Costazul">
+<h1 id="txt">Site em desenvolvimento</h1></div>
+<script>
+var T={pt:["Português","Site em desenvolvimento","pt-BR"],fr:["Français","Site en développement","fr"],tu:["Tupi","Site oîemonhang oîkóbo","tpn"]};
+var btn=document.getElementById("btn"),menu=document.getElementById("menu");
+function abrir(a){menu.hidden=!a;btn.setAttribute("aria-expanded",a)}
+btn.onclick=function(e){e.stopPropagation();abrir(menu.hidden)};
+document.onclick=function(){abrir(false)};
+document.onkeydown=function(e){if(e.key==="Escape")abrir(false)};
+menu.querySelectorAll("button").forEach(function(b){b.onclick=function(){
+ var t=T[b.dataset.l];
+ document.getElementById("atual").textContent=t[0];
+ document.getElementById("txt").textContent=t[1];
+ document.documentElement.lang=t[2];
+ menu.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-checked",x===b)});
+ abrir(false);
+}});
+</script>
+</body>
+</html>
